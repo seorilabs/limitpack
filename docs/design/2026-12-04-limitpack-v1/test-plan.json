@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "level": "L3",
+  "baseline": null,
+  "changedFeatures": [
+    "photo-picker-and-page-editing",
+    "bounded-pdf-and-preview",
+    "packet-review-and-export",
+    "local-draft-and-recovery",
+    "startup-localization-and-consent"
+  ],
+  "environments": ["dev"],
+  "redesign": true,
+  "foundationRerun": true,
+  "floorOverrides": [],
+  "release": {
+    "markets": ["google-play"],
+    "until": "public",
+    "rollout": 1
+  }
+}
