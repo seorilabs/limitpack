@@ -174,13 +174,21 @@ def run(browser, build, destination, photos):
     page.goto(url + "?lang=ko")
     expect(page.get_by_role("button", name="폴더에 PDF 저장")).to_be_visible()
     page.screenshot(path=destination / "korean.png")
+    page.goto(url)
+    page.evaluate("localStorage.setItem('limitpack:draft', '{broken')")
+    page.reload()
+    expect(button("Choose photos")).to_be_disabled()
+    button("Settings").click()
+    button("Clear draft").click()
+    button("Remove").click()
+    expect(button("Choose photos")).to_be_enabled()
     assert not errors, errors
     print(f"First 3-page PDF {elapsed:.1f}s. Output sizes: "
           f"{(destination / 'certificate.pdf').stat().st_size}, "
           f"{(destination / 'transcript.pdf').stat().st_size} bytes.")
     print("PASS: picker cancel, edit, reorder, rotate, crop, preview, size rejection, recovery, reload, "
           "per-file share, duplicate-name share, partial-save retry, draft read retry, compact layout, "
-          "visible accessible controls, Korean.")
+          "visible accessible controls, Korean, confirmed corrupt-draft cleanup.")
     context.close()
 
 

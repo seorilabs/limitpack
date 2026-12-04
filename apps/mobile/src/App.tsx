@@ -184,12 +184,13 @@ function Workspace() {
                   <Button label={t("settings.ads")} onPress={() => void workspace.runtime.openPrivacyOptions().catch(() => setLinkFailed(true))} />
                 ) : null}
                 <Button label={t("settings.privacy")} onPress={() => {
-                  const url = Constants.expoConfig?.extra?.privacyPolicyUrl;
-                  if (typeof url === "string") void Linking.openURL(url).catch(() => setLinkFailed(true));
-                  else setLinkFailed(true);
+                  const url = Constants.expoConfig?.extra?.privacyPolicyUrl ?? "https://www.seorilabs.com/en/apps/limitpack/privacy/";
+                  void Linking.openURL(url).catch(() => setLinkFailed(true));
                 }} />
                 {linkFailed ? <Notice text={t("error.open")} /> : null}
-                {count > 0 ? <Button kind="danger" label={t("settings.clear")} onPress={() => setConfirmation("all")} /> : null}
+                {count > 0 || workspace.restoreRequired
+                  ? <Button kind="danger" label={t("settings.clear")} onPress={() => setConfirmation("all")} />
+                  : null}
                 <Button label={t("action.done")} onPress={() => setSettings(false)} />
               </>
             )}

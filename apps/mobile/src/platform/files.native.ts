@@ -193,6 +193,12 @@ export async function pruneFiles(pageIds: string[], outputIds: string[]) {
       if (!results.has(folder.name)) tryDelete(folder);
     }
   }
+  const shares = new Directory(Paths.cache, "limitpack-share");
+  if (shares.exists) {
+    for (const folder of shares.list()) {
+      if (!results.has(folder.name)) tryDelete(folder);
+    }
+  }
 }
 
 export async function discardFiles(pages: PhotoPage[], outputIds: string[]) {

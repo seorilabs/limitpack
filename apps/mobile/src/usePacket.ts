@@ -46,7 +46,7 @@ export function usePacket() {
       const saved: Packet = raw === null ? createPacket() : JSON.parse(raw);
       if (saved.schemaVersion !== 1 || !Array.isArray(saved.documents)) throw new Error("draft-format");
       const documents = await Promise.all(saved.documents.map(async (doc) => {
-        if (doc.output && await outputSize(doc.output.id) !== doc.output.bytes) {
+        if (doc.output && await outputSize(doc.output.id).catch(() => 0) !== doc.output.bytes) {
           return { ...doc, output: undefined };
         }
         return doc;
@@ -94,7 +94,7 @@ export function usePacket() {
   }
 
   function begin(type: Job): boolean {
-    if (job.current !== null || restoreRequired) return false;
+    if (job.current !== null || (restoreRequired && type !== "delete")) return false;
     job.current = type;
     setBusy(type);
     setNotice(undefined);
@@ -222,9 +222,13 @@ export function usePacket() {
     const value = current.current;
     setExportSummary(undefined);
     try {
-      await persist(documentId
+      const cleared = await persist(documentId
         ? { ...value, documents: value.documents.filter((doc) => doc.id !== documentId) }
         : { ...value, documents: [] });
+      if (cleared && !documentId) {
+        setRestoreRequired(false);
+        await pruneFiles([], []).catch(() => undefined);
+      }
     } finally {
       end();
     }
