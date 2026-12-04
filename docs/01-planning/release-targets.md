@@ -1,6 +1,5 @@
-# 출시 마켓 및 계정 라우팅
+# 출시 대상
 
-- **1차 출시 마켓**: Google Play (글로벌, 영어 `en-US` 기본 + 15개 언어 현지화)
-- **Google Play 개발자 계정**: `Seolee Apps` (`wellknowngeek@gmail.com`, ID `5547060480954653351`) — Play Billing 없음, AdMob 무료 광고 모델 (방안 A 기준)
-- **2차 확장 마켓 (조건부)**: Apple App Store — Google Play 출시 후 90일 검증(일 오가닉 설치 10명 이상 또는 우상향 수익 추세) 통과 시 별도 승인 후 착수
-- **제외 마켓**: AppsInToss (글로벌 광고형 포트폴리오 대상 아님)
+첫 버전은 Android Google Play에 무료 광고형으로 공개한다. 콘솔 개발자 ID는 `5547060480954653351`이고 Android 패키지는 `com.seorilabs.limitpack`이다. 최초 공개 승인 범위는 [테스트 계획](../design/2026-12-04-limitpack-v1/test-plan.json)에 기록했다.
+
+공개일부터 90일간 Play 탐색 신규 설치, 전환, Android Vitals와 AdMob 수익을 추적한다. iOS 확장은 이 지표 확인 뒤 결정한다.

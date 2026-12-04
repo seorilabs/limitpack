@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "features": [
+    {"id": "photo-picker-and-page-editing", "core": true, "foundation": true, "paths": ["apps/mobile/src/platform/files.native.ts", "apps/mobile/src/PageEditor.tsx"]},
+    {"id": "bounded-pdf-and-preview", "core": true, "paths": ["packages/product-core/src/**", "apps/mobile/src/platform/pdf.ts"]},
+    {"id": "packet-review-and-export", "core": true, "foundation": true, "paths": ["apps/mobile/src/App.tsx", "apps/mobile/src/platform/files.native.ts"]},
+    {"id": "local-draft-and-recovery", "core": true, "foundation": true, "paths": ["apps/mobile/src/usePacket.ts", "apps/mobile/src/platform/files.native.ts"]},
+    {"id": "startup-localization-and-consent", "core": false, "foundation": true, "paths": ["apps/mobile/app.config.ts", "apps/mobile/src/platform/runtime.native.tsx", "apps/mobile/src/i18n/**"]}
+  ]
+}

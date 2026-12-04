@@ -1,0 +1,89 @@
+{
+  "developerAccountRole": "legacy_personal_ad_portfolio",
+  "expectedDeveloperAccountId": "5547060480954653351",
+  "packageName": "com.seorilabs.limitpack",
+  "appType": "app",
+  "freeOrPaid": "free",
+  "defaultLanguage": "en-US",
+  "contactEmail": "cs@seorilabs.com",
+  "contactWebsite": "https://www.seorilabs.com",
+  "privacyPolicyUrl": "https://www.seorilabs.com/en/apps/limitpack/privacy/",
+  "monetization": {
+    "playBilling": false,
+    "ads": true,
+    "adNetwork": "Google AdMob",
+    "umpConsent": true
+  },
+  "release": {
+    "track": "internal",
+    "artifact": "apps/mobile/android/app/build/outputs/bundle/release/app-release.aab"
+  },
+  "storeListing": {
+    "appName": {
+      "en-US": "LimitPack: Photo to PDF",
+      "ko-KR": "LimitPack: 제출용 사진 PDF",
+      "ja-JP": "LimitPack：写真をPDFに",
+      "de-DE": "LimitPack: Fotos zu PDF",
+      "fr-FR": "LimitPack : Photos en PDF",
+      "es-ES": "LimitPack: Fotos a PDF",
+      "pt-BR": "LimitPack: Fotos para PDF",
+      "it-IT": "LimitPack: Foto in PDF",
+      "nl-NL": "LimitPack: Foto’s naar pdf",
+      "pl-PL": "LimitPack: Zdjęcia do PDF",
+      "tr-TR": "LimitPack: Fotoğraftan PDF",
+      "id": "LimitPack: Foto ke PDF",
+      "vi": "LimitPack: Ảnh thành PDF",
+      "zh-CN": "LimitPack：照片转 PDF",
+      "zh-TW": "LimitPack：照片轉 PDF"
+    },
+    "shortDescription": {
+      "en-US": "Make separate PDFs from photos, each under its own upload limit.",
+      "ko-KR": "사진을 서류별 PDF로 묶고 파일마다 제출 용량 제한을 맞추세요.",
+      "ja-JP": "写真を提出用PDFに変換。ファイルごとに容量上限を設定できます。",
+      "de-DE": "Fotos in einzelne PDFs mit eigenem Größenlimit umwandeln.",
+      "fr-FR": "Transformez vos photos en PDF avec une limite de taille par fichier.",
+      "es-ES": "Convierte fotos en PDF con un límite de tamaño para cada archivo.",
+      "pt-BR": "Crie PDFs de fotos com um limite de tamanho para cada arquivo.",
+      "it-IT": "Crea PDF da foto con un limite di dimensione per ogni file.",
+      "nl-NL": "Maak pdf’s van foto’s met een eigen groottebeperking per bestand.",
+      "pl-PL": "Twórz pliki PDF ze zdjęć z osobnym limitem dla każdego pliku.",
+      "tr-TR": "Her dosyaya ayrı boyut sınırı koyarak fotoğraflardan PDF oluşturun.",
+      "id": "Ubah foto menjadi PDF dengan batas ukuran tersendiri untuk setiap file.",
+      "vi": "Tạo PDF từ ảnh với giới hạn dung lượng riêng cho từng tệp.",
+      "zh-CN": "将照片转成独立的 PDF，并为每个文件设置上传大小上限。",
+      "zh-TW": "將照片轉成個別的 PDF，並為每個檔案設定上傳大小上限。"
+    },
+    "fullDescription": {
+      "en-US": "Turn your photos into PDFs for online forms and applications. Choose JPG or PNG images, arrange the pages, and set a size limit for each file. For example, keep a certificate under 500 KB and a transcript under 1 MB.\n\nSee the size of the finished PDF and zoom in to check details. Rotate or trim pages if a file is too large. Share one PDF or save the whole set as separate files. Your draft and conversion stay on your phone and work offline.",
+      "ko-KR": "지원서나 온라인 양식에 넣을 사진을 서류별 PDF로 만드세요. JPG나 PNG를 선택해 페이지를 정렬하고 파일 용량 제한을 정합니다. 증명서는 500KB, 성적표는 1MB처럼 서로 다른 상한을 입력할 수 있습니다.\n\nPDF의 실제 크기를 확인하고 화면을 확대해 글자를 읽어 보세요. 필요할 때 페이지를 회전하거나 여백을 자를 수 있습니다. 파일 하나를 공유하거나 묶음 전체를 각각의 PDF로 저장하세요. 변환과 초안 저장은 휴대폰에서 오프라인으로 작동합니다.",
+      "ja-JP": "JPGやPNGから提出用PDFを作成します。ページの順序、回転、トリミングを調整し、証明書は500KB未満、成績証明書は1MB未満など、ファイルごとに上限を設定できます。完成したPDFの容量を確認し、ページを拡大して内容をチェック。PDFを1件ずつ共有したり、まとめて個別ファイルに保存したりできます。変換と下書き保存はオフラインで動作します。",
+      "de-DE": "Erstelle PDFs für Formulare aus JPG- und PNG-Fotos. Sortiere, drehe und beschneide die Seiten und setze für jede Datei ein eigenes Limit. Prüfe die tatsächliche Größe und vergrößere die Vorschau. Teile einzelne PDFs oder speichere die gesamte Einreichung als einzelne Dateien. Umwandlung und Entwurf funktionieren offline.",
+      "fr-FR": "Créez des PDF à déposer à partir de photos JPG et PNG. Réorganisez, tournez et recadrez les pages. Définissez une limite pour chaque fichier, vérifiez sa taille réelle et agrandissez l’aperçu. Partagez un PDF ou enregistrez tout le dossier en fichiers séparés. La conversion et le brouillon restent sur votre téléphone.",
+      "es-ES": "Prepara PDF para formularios a partir de fotos JPG y PNG. Ordena, gira y recorta las páginas, y ajusta el tamaño máximo de cada archivo. Comprueba el tamaño real y amplía la vista previa. Comparte un PDF o guarda todo el conjunto como archivos separados. La conversión y el borrador funcionan sin conexión.",
+      "pt-BR": "Prepare PDFs para formulários usando fotos JPG e PNG. Ordene, gire e recorte as páginas e escolha o limite de tamanho de cada arquivo. Confira o tamanho real e amplie a prévia. Compartilhe um PDF ou salve todo o conjunto em arquivos separados. A conversão e o rascunho funcionam offline.",
+      "it-IT": "Prepara PDF da foto JPG e PNG da caricare nei moduli. Riordina, ruota e ritaglia le pagine, poi indica la dimensione massima di ogni file. Controlla la dimensione effettiva e ingrandisci l’anteprima. Condividi un PDF o salva tutta la pratica in file separati. Conversione e bozza funzionano offline.",
+      "nl-NL": "Bereid pdf’s voor formulieren voor met jpg- en png-foto’s. Sorteer, draai en snijd de pagina’s bij en stel per bestand een maximumgrootte in. Bekijk de werkelijke grootte en zoom in op de preview. Deel één pdf of sla de hele inzending op als losse bestanden. Omzetten en opslaan kan offline.",
+      "pl-PL": "Przygotuj PDF-y do formularzy ze zdjęć JPG i PNG. Ułóż, obróć i przytnij strony, a następnie ustaw limit każdego pliku. Sprawdź rzeczywisty rozmiar i powiększ podgląd. Udostępnij jeden PDF lub zapisz cały zestaw jako oddzielne pliki. Konwersja i wersja robocza działają offline.",
+      "tr-TR": "JPG ve PNG fotoğraflardan online formlar için PDF hazırlayın. Sayfaları sıralayın, döndürün ve kırpın. Her dosyaya ayrı bir boyut sınırı belirleyin ve gerçek boyutu kontrol edin. Önizlemeyi yakınlaştırın, bir PDF paylaşın veya tüm dosyaları ayrı ayrı kaydedin. Dönüştürme ve taslak çevrimdışı çalışır.",
+      "id": "Buat PDF untuk formulir dari foto JPG atau PNG. Urutkan, putar, dan pangkas halaman lalu atur batas ukuran setiap file. Periksa ukuran yang dihasilkan dan perbesar pratinjau. Bagikan satu PDF atau simpan semuanya sebagai file terpisah. Konversi dan penyimpanan draf berfungsi offline.",
+      "vi": "Chuẩn bị PDF cho biểu mẫu từ ảnh JPG hoặc PNG. Sắp xếp, xoay, cắt trang và đặt giới hạn dung lượng cho từng tệp. Kiểm tra dung lượng thực và phóng to bản xem trước. Chia sẻ một PDF hoặc lưu cả bộ thành các tệp riêng. Ứng dụng chuyển đổi và lưu bản nháp khi không có mạng.",
+      "zh-CN": "使用 JPG 和 PNG 照片制作适合在线表单的 PDF。可调整页面顺序、旋转和裁剪，并为每个文件指定不同的大小上限。检查生成文件的实际大小，放大预览查看细节。分享单份 PDF，或将整组材料分别保存为 PDF。转换和草稿保存在手机上，可离线使用。",
+      "zh-TW": "使用 JPG 和 PNG 照片製作適合線上表單的 PDF。可調整頁面順序、旋轉與裁剪，並為每個檔案指定不同的大小上限。檢查產生檔案的實際大小，放大預覽查看細節。分享單份 PDF，或將整組資料分別儲存為 PDF。轉換和草稿儲存在手機上，可離線使用。"
+    }
+  },
+  "assets": {
+    "playIcon": "play-store/assets/icon-512.png",
+    "featureGraphic": "play-store/assets/feature-graphic.png",
+    "phoneScreenshots": [
+      "play-store/screenshots/phone/submission.png",
+      "play-store/screenshots/phone/editor.png",
+      "play-store/screenshots/phone/preview.png"
+    ]
+  },
+  "contentDeclarations": {
+    "ads": "yes",
+    "dataSafety": "Google Mobile Ads SDK disclosure, console verification pending",
+    "contentRating": "IARC submission pending",
+    "targetAudience": "18+"
+  }
+}
