@@ -136,6 +136,33 @@ def run(browser, build, destination, photos):
         button("Retry failed files").click()
     assert retried.value.suggested_filename == "Transcript.pdf"
     expect(page.get_by_text("PDFs saved", exact=True)).to_be_visible()
+    button("Edit Transcript.pdf").click()
+    page.get_by_role("textbox", name="File name").fill("Certificate")
+    button("Done").click()
+    with page.expect_download() as duplicate:
+        button("Share Certificate (2).pdf").click()
+    assert duplicate.value.suggested_filename == "Certificate (2).pdf"
+    button("Edit Certificate (2).pdf").click()
+    page.get_by_role("textbox", name="File name").fill("Transcript")
+    button("Done").click()
+
+    page.add_init_script("""(() => {
+      if (sessionStorage.getItem('simulate-draft-read-error') !== 'yes') return;
+      sessionStorage.removeItem('simulate-draft-read-error');
+      const getItem = Storage.prototype.getItem;
+      Storage.prototype.getItem = function (key) {
+        if (key === 'limitpack:draft') {
+          Storage.prototype.getItem = getItem;
+          throw new Error('Test draft storage outage');
+        }
+        return getItem.call(this, key);
+      };
+    })()""")
+    page.evaluate("sessionStorage.setItem('simulate-draft-read-error', 'yes')")
+    page.reload()
+    expect(button("Choose photos")).to_be_disabled()
+    button("Retry").click()
+    expect(page.get_by_text("2 of 2 ready")).to_be_visible()
 
     page.set_viewport_size({"width": 320, "height": 640})
     page.evaluate("document.body.style.zoom = '1.35'")
@@ -152,7 +179,8 @@ def run(browser, build, destination, photos):
           f"{(destination / 'certificate.pdf').stat().st_size}, "
           f"{(destination / 'transcript.pdf').stat().st_size} bytes.")
     print("PASS: picker cancel, edit, reorder, rotate, crop, preview, size rejection, recovery, reload, "
-          "per-file share, partial-save retry, compact layout, visible accessible controls, Korean.")
+          "per-file share, duplicate-name share, partial-save retry, draft read retry, compact layout, "
+          "visible accessible controls, Korean.")
     context.close()
 
 

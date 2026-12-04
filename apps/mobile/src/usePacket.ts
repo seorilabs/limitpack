@@ -35,6 +35,7 @@ export function usePacket() {
   const preparation = useRef<AbortController | null>(null);
   const [busy, setBusy] = useState<Job | null>(null);
   const [storageError, setStorageError] = useState(false);
+  const [restoreRequired, setRestoreRequired] = useState(false);
   const [notice, setNotice] = useState<{ key: string; count?: number }>();
   const [progress, setProgress] = useState(0);
   const [exportSummary, setExportSummary] = useState<ExportSummary>();
@@ -56,7 +57,10 @@ export function usePacket() {
       stored.current = saved;
       setPacket(restored);
       await pruneFiles(files.pages.map(({ id }) => id), files.outputs).catch(() => undefined);
+      setRestoreRequired(false);
+      setStorageError(false);
     } catch {
+      setRestoreRequired(true);
       setStorageError(true);
     }
   }, []);
@@ -90,7 +94,7 @@ export function usePacket() {
   }
 
   function begin(type: Job): boolean {
-    if (job.current !== null) return false;
+    if (job.current !== null || restoreRequired) return false;
     job.current = type;
     setBusy(type);
     setNotice(undefined);
@@ -172,9 +176,11 @@ export function usePacket() {
 
   async function share(document: PacketDocument) {
     const output = document.output;
-    if (!output || getReadiness(document) !== "ready" || !begin("share")) return;
+    const documents = current.current.documents;
+    const index = documents.findIndex((doc) => doc.id === document.id);
+    if (!output || index === -1 || getReadiness(document) !== "ready" || !begin("share")) return;
     try {
-      await shareOutput(output.id, assignExportNames([document])[0]!, output.bytes);
+      await shareOutput(output.id, assignExportNames(documents)[index]!, output.bytes);
     } catch {
       setNotice({ key: "error.share" });
     } finally {
@@ -225,9 +231,9 @@ export function usePacket() {
   }
 
   return {
-    packet, runtime, busy, progress, storageError, notice,
+    packet, runtime, busy, progress, storageError, restoreRequired, notice,
     exportFiles: exportSummary?.files, exportFolderName: exportSummary?.folder.name,
     addPhotos, changeDocument, prepare, cancelPreparation: () => preparation.current?.abort(),
-    share, saveAll, remove, retryDraft: () => persist(current.current),
+    share, saveAll, remove, retryDraft: () => restoreRequired ? hydrate(runtime.storage) : persist(current.current),
   };
 }

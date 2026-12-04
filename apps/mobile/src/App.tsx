@@ -4,6 +4,7 @@ import {
 } from "react-native";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import { StatusBar } from "expo-status-bar";
+import Constants from "expo-constants";
 import { assignExportNames, getReadiness, MAX_DOCUMENTS, pageCapacity, withPages } from "@seorilabs/product-core";
 import { DocumentEditor, Thumbnail } from "./DocumentEditor";
 import { PageEditor } from "./PageEditor";
@@ -11,8 +12,6 @@ import { createTranslator, detectDeviceLocale } from "./i18n";
 import { HomeBanner } from "./platform/runtime";
 import { Button, Header, Notice, bytesLabel, color, styles } from "./ui";
 import { usePacket } from "./usePacket";
-
-const PRIVACY_URL = "https://www.seorilabs.com/apps/limitpack/privacy/";
 
 function Workspace() {
   const locale = useMemo(() => detectDeviceLocale(), []);
@@ -145,7 +144,8 @@ function Workspace() {
             <View style={styles.footer}>
               <View style={styles.footerBody}>
                 {count === 0 ? (
-                  <Button kind="primary" label={t("home.choose")} onPress={() => void add()} style={styles.fill} disabled={locked} />
+                  <Button kind="primary" label={t("home.choose")} onPress={() => void add()} style={styles.fill}
+                    disabled={locked || workspace.restoreRequired} />
                 ) : (
                   <Button kind="primary" label={workspace.busy === "save" ? t("home.saving") : t("home.save")}
                     onPress={() => void workspace.saveAll()} style={styles.fill} disabled={locked || ready !== count} />
@@ -183,7 +183,11 @@ function Workspace() {
                 {workspace.runtime.consent.isPrivacyOptionsRequired ? (
                   <Button label={t("settings.ads")} onPress={() => void workspace.runtime.openPrivacyOptions().catch(() => setLinkFailed(true))} />
                 ) : null}
-                <Button label={t("settings.privacy")} onPress={() => void Linking.openURL(PRIVACY_URL).catch(() => setLinkFailed(true))} />
+                <Button label={t("settings.privacy")} onPress={() => {
+                  const url = Constants.expoConfig?.extra?.privacyPolicyUrl;
+                  if (typeof url === "string") void Linking.openURL(url).catch(() => setLinkFailed(true));
+                  else setLinkFailed(true);
+                }} />
                 {linkFailed ? <Notice text={t("error.open")} /> : null}
                 {count > 0 ? <Button kind="danger" label={t("settings.clear")} onPress={() => setConfirmation("all")} /> : null}
                 <Button label={t("action.done")} onPress={() => setSettings(false)} />

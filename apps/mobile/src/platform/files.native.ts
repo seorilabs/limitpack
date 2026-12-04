@@ -45,9 +45,10 @@ export async function selectPhotos(capacity: number): Promise<SelectedPhotos> {
   originals.create({ intermediates: true, idempotent: true });
   const pages: PhotoPage[] = [];
   for (const asset of result.assets) {
-    const source = new File(asset.uri);
+    let source: File | undefined;
     try {
       if (pages.length >= capacity || !photoDimensionsSupported(asset.width, asset.height)) continue;
+      source = new File(asset.uri);
       if (source.size <= 0 || source.size > MAX_PHOTO_BYTES) continue;
       const handle = source.open(FileMode.ReadOnly);
       let header: Uint8Array;
@@ -65,7 +66,7 @@ export async function selectPhotos(capacity: number): Promise<SelectedPhotos> {
       // The rest of the selection can still be used.
     } finally {
       const pickerCache = new Directory(Paths.cache, "ImagePicker").uri.replace(/\/?$/, "/");
-      if (source.uri.startsWith(pickerCache)) {
+      if (source?.uri.startsWith(pickerCache)) {
         tryDelete(source);
       }
     }
