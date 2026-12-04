@@ -1,8 +1,5 @@
-import {
-  createAppTranslator,
-  detectDeviceLocale,
-} from "@seorilabs/app-mobile-kit";
-import type { SupportedLocale, TranslationCatalog } from "@seorilabs/product-core";
+import { formatMessage, type SupportedLocale, type TranslationCatalog } from "@seorilabs/product-core";
+import { detectDeviceLocale } from "../platform/runtime";
 
 import en from "./locales/en.json";
 import ko from "./locales/ko.json";
@@ -39,7 +36,7 @@ export const APP_TRANSLATIONS: TranslationCatalog = {
 };
 
 export function createTranslator(locale: SupportedLocale = detectDeviceLocale()) {
-  return createAppTranslator(APP_TRANSLATIONS, locale);
+  return (key: string, params?: Record<string, string | number>) => formatMessage(APP_TRANSLATIONS, locale, key, params);
 }
 
 export { detectDeviceLocale };

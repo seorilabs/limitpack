@@ -1,5 +1,5 @@
 {
-  "title": "AdApp Starter (<= 30 chars)",
-  "shortDescription": "Offline-first utility with zero account required. (<= 80 chars)",
-  "fullDescription": "Replace with product-specific, honest ASO copy in English (<= 4000 chars).\n\n- Works 100% offline with local storage\n- No account or forced subscription\n- Local JSON backup and instant data deletion"
+  "title": "LimitPack: Photo to PDF",
+  "shortDescription": "Make separate PDFs from photos, each under its own upload limit.",
+  "fullDescription": "Turn your photos into PDFs for online forms and applications. Choose JPG or PNG images, arrange the pages, and set a size limit for each file. For example, keep a certificate under 500 KB and a transcript under 1 MB.\n\nSee the size of the finished PDF and zoom in to check details. Rotate or trim pages if a file is too large. Share one PDF or save the whole set as separate files. Your draft and conversion stay on your phone and work offline."
 }
